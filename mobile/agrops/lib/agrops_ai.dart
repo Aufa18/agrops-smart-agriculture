@@ -1,8 +1,3 @@
-// Identifikasi AI fleksibel: Pl@ntNet lokal (khusus tanaman), endpoint
-// kustom kompatibel OpenAI (provider mana pun: OpenAI, OpenRouter,
-// Groq, Ollama/LM Studio lokal, dll), atau Server AGROPS (FastAPI)
-// yang menyimpan API key provider di server. Logika murni di file ini
-// diuji unit test; UI-nya di main.dart (Profil + layar identifikasi).
 
 import 'dart:convert';
 
@@ -108,8 +103,6 @@ class AiProviderSettings {
 
     final provider = str('serverProvider');
     return AiProviderSettings(
-      // JSON lama (sebelum mode server) tidak punya field server*:
-      // mode lama tetap terbaca, field server memakai default.
       mode: switch (j['mode']) {
         'custom' => AiProviderMode.custom,
         'server' => AiProviderMode.server,
@@ -416,7 +409,6 @@ Future<AiIdentificationResult> identifyWithCustomProvider(
         if (c is String) {
           content = c;
         } else if (c is List) {
-          // Sebagian provider mengembalikan content sebagai daftar bagian.
           content = [
             for (final part in c)
               if (part is Map && part['text'] is String) part['text'],
@@ -435,17 +427,6 @@ Future<AiIdentificationResult> identifyWithCustomProvider(
 }
 
 // ── Server AGROPS (FastAPI) ──────────────────────────────────────────────────
-// Kontrak:
-//   GET  {base}/health            -> {"status":"ok", ...}
-//   GET  {base}/v1/ai/status      -> {"providers":{...},
-//                                     "default_provider":..., "anonymous_dev":...}
-//   GET  {base}/v1/ai/models      -> {"models":[id, ...]}
-//   POST {base}/v1/ai/identify    multipart file, organ, provider, model?
-//                                 -> {"provider","model","candidates":[...],
-//                                     "disclaimer"}
-//   Error: {"detail":"pesan Bahasa Indonesia"}
-// Auth: Bearer token sesi Supabase bila login. API key provider hanya
-// ada di server; HP tidak pernah menyimpannya untuk mode ini.
 
 /// Rapikan Base URL Server AGROPS: seperti [normalizeBaseUrl], plus
 /// path /v1 di akhir dibuang karena aplikasi menambah /v1/... sendiri

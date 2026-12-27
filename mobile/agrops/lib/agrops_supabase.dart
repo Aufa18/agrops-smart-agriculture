@@ -1,13 +1,3 @@
-// AGROPS — konfigurasi & pemetaan data Supabase.
-//
-// File ini sengaja hanya berisi konstanta build dan fungsi murni
-// (pemetaan model <-> baris tabel, tanggal, pesan error) supaya bisa
-// diuji unit tanpa jaringan. Panggilan Supabase-nya sendiri ada di
-// root state lib/main.dart.
-//
-// Konfigurasi datang dari --dart-define-from-file=config/dev.json:
-//   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY
-// Tanpa keduanya aplikasi berjalan dalam mode lokal/demo seperti v1 final.
 
 import 'dart:math';
 

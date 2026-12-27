@@ -13,11 +13,6 @@ import 'agrops_ai.dart';
 import 'agrops_supabase.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// AGROPS — Smart Agriculture & Greenhouse Operations Management
-// Material 3 · 390×844 · Plus Jakarta Sans · Bahasa Indonesia
-// Satu sumber data (plants/tasks) di root → Dashboard, Daftar, Detail,
-// Jadwal, Riwayat selalu sinkron. Mode board (?board=1) me-render 10
-// artboard sekaligus untuk mockup dari render asli Flutter.
 // ─────────────────────────────────────────────────────────────────────────────
 
 Future<void> main() async {
@@ -398,7 +393,6 @@ List<CareTask> generateAutoTasks({
       activity: activity,
       scheduledAt: at,
     );
-    // Tugas lama tanpa plantId (mode lokal lama) dicocokkan nama+blok.
     final legacyKey = careTaskKey(
       plantName: plantName,
       block: block,
@@ -1452,7 +1446,6 @@ class TaskTile extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: compact ? 6 : 8),
       child: Row(
         children: [
-          // Ikon aktivitas informasional polos (bukan tombol).
           Icon(task.icon, color: task.color, size: 22),
           const SizedBox(width: 12),
           Expanded(
@@ -1664,8 +1657,6 @@ class AgroBottomNav extends StatelessWidget {
                 ],
               ),
             ),
-            // Aksi utama: pusat lingkaran sejajar pusat pill (68px),
-            // diameter 74px -> menonjol hanya ±3px, menyatu dengan pill.
             Semantics(
               button: true,
               label: 'Pindai tanaman (Identifikasi AI)',
@@ -2394,8 +2385,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
           const SizedBox(height: 18),
-          // Kartu cuaca: Open-Meteo dari koordinat greenhouse/GPS.
-          // Tanpa koordinat: state jujur, tidak menampilkan kota lain.
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -2529,7 +2518,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               ],
                             ),
                           ),
-                          // Ikon cuaca = tombol refresh cuaca sungguhan.
                           IconButton(
                             onPressed: loadingWeather ? null : loadWeather,
                             tooltip: 'Perbarui cuaca',
@@ -2559,7 +2547,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ],
                       ),
                       const SizedBox(height: 12),
-                      // Info polos (bukan chip): ikon kecil + teks.
                       Wrap(
                         spacing: 16,
                         runSpacing: 6,
@@ -2698,7 +2685,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
           const SizedBox(height: 14),
-          // AI banner: seluruh banner diketuk membuka identifikasi.
           InkWell(
             onTap: onOpenAi,
             borderRadius: BorderRadius.circular(24),
@@ -3280,7 +3266,6 @@ class _PlantDetailScreenState extends State<PlantDetailScreen> {
     final data = await pickPhotoData(context, source);
     if (data != null && mounted) {
       if (widget.onGalleryPhotoAdded != null) {
-        // Root mengunggah ke Storage lalu memperbarui galeri + signed URL.
         widget.onGalleryPhotoAdded!(data);
         setState(() {});
       } else {
@@ -4044,8 +4029,6 @@ class _PlantFormScreenState extends State<PlantFormScreen> {
   void save() {
     if (saving || !valid) return;
     if (editing) {
-      // Edit: tetap di form, tombol Simpan hilang diganti Tersimpan;
-      // hasil dikembalikan saat user kembali.
       setState(() {
         saving = true;
         savedPlant = _buildPlant();
@@ -6981,7 +6964,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             'atau ketik nama model manual.';
         aiMessageError = false;
       });
-      // Belum disimpan: user menekan Simpan Pengaturan AI.
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -7254,7 +7236,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           TextField(
             controller: serverBaseUrlCtrl,
             onChanged: (_) => setState(() {
-              // Status/model lama tidak berlaku untuk alamat baru.
               serverStatus = null;
               serverModels = [];
             }),
@@ -7639,7 +7620,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: const EdgeInsets.symmetric(vertical: 11),
       child: Row(
         children: [
-          // Ikon informasional polos, tanpa kotak menyerupai tombol.
           Icon(icon, color: AgroColors.primary, size: 21),
           const SizedBox(width: 12),
           Expanded(
@@ -8014,10 +7994,6 @@ class _AgropsAppState extends State<AgropsApp> {
   }
 
   // ── Mode Supabase ──────────────────────────────────────────────────────────
-  // Data lokal (agrops_v1_state) tidak pernah ditimpa mode cloud: cache
-  // cloud disimpan di kunci terpisah per pengguna, dan data contoh/lokal
-  // tidak diimpor otomatis ke greenhouse sungguhan (greenhouse baru
-  // mulai kosong). Lihat docs/SUPABASE_NOTES.md.
   String? cloudUserId;
   String? greenhouseId;
   String greenhouseName = '';
@@ -8115,8 +8091,6 @@ class _AgropsAppState extends State<AgropsApp> {
           locationMessage = 'Koordinat greenhouse tersimpan di Supabase.';
           placeName = await fetchPlaceName(lat, lng);
         } else {
-          // Baris lama tanpa koordinat / koordinat fallback lama:
-          // anggap belum diatur, jangan tampilkan kota karangan.
           greenhouseLat = null;
           greenhouseLng = null;
           placeName = null;
@@ -8143,8 +8117,6 @@ class _AgropsAppState extends State<AgropsApp> {
   Future<void> _bootstrapGreenhouse(String userId) async {
     final id = newUuid();
     final name = localGreenhouseName;
-    // Tanpa .select(): policy baca greenhouse hanya untuk anggota, dan
-    // keanggotaan owner baru dibuat sesudahnya.
     await supa.from('greenhouses').insert({
       'id': id,
       'name': name,
@@ -8172,7 +8144,6 @@ class _AgropsAppState extends State<AgropsApp> {
     memberRole = '';
     syncError = null;
     placeName = null;
-    // Kembali ke data lokal apa adanya (tidak dihapus/ditimpa cloud).
     await loadState(localOnly: true);
     if (mounted) {
       setState(() {
@@ -8303,7 +8274,6 @@ class _AgropsAppState extends State<AgropsApp> {
               .select()
               .inFilter('plant_id', plantIds)
               .order('recorded_at', ascending: false);
-    // Riwayat identifikasi AI ikut ditarik (belum ada layar daftarnya).
     await supa.from('ai_identifications').select('id').eq('greenhouse_id', gh);
 
     final urls = await _signedUrls([
@@ -8614,7 +8584,6 @@ class _AgropsAppState extends State<AgropsApp> {
     } catch (e) {
       if (e.toString().contains('duplicate') ||
           e.toString().contains('23505')) {
-        // Sudah anggota: lanjut pindah greenhouse aktif di bawah.
       } else if (isRlsDenied(e)) {
         return 'Server menolak gabung langsung (aturan keamanan RLS). '
             'Minta owner greenhouse menambahkan ID Pengguna kamu dari '
@@ -8733,8 +8702,6 @@ class _AgropsAppState extends State<AgropsApp> {
         placeName = j['placeName'] as String?;
         locationSource = (j['locationSource'] as String?) ?? 'belum';
         locationMessage = (j['locationMessage'] as String?) ?? locationMessage;
-        // Migrasi data lama: koordinat fallback karangan versi sebelum
-        // perbaikan dianggap belum diatur (termasuk di tanaman contoh).
         final legacyFallback = (j['locationIsFallback'] as bool?) ?? false;
         if (legacyFallback &&
             isLegacyFallbackCoord(greenhouseLat, greenhouseLng)) {
@@ -8752,18 +8719,14 @@ class _AgropsAppState extends State<AgropsApp> {
           }
         }
       } else {
-        // Pertama kali: seed data contoh lalu simpan.
         await saveState();
       }
     } catch (_) {
-      // Penyimpanan korup/tidak tersedia: lanjut dengan seed.
     }
     if (!localOnly && supabaseConfigured) {
       try {
         await _initCloudSession().timeout(const Duration(seconds: 25));
       } catch (_) {
-        // Sesi cloud tidak terpulihkan tepat waktu: tampilkan login,
-        // listener auth tetap aktif untuk percobaan berikutnya.
       }
     }
     if (mounted) setState(() => loaded = true);
@@ -8773,8 +8736,6 @@ class _AgropsAppState extends State<AgropsApp> {
     try {
       final prefs = await SharedPreferences.getInstance();
       if (cloudMode) {
-        // Mode cloud tidak menimpa data lokal: hanya pengaturan bersama
-        // (notifikasi, API key, lokasi) yang diperbarui di blob lokal.
         final raw = prefs.getString(_storeKey);
         final j = raw == null
             ? <String, dynamic>{}
@@ -8868,7 +8829,6 @@ class _AgropsAppState extends State<AgropsApp> {
         return 'Email atau password tidak cocok dengan akun lokal di perangkat ini.';
       }
     } else {
-      // Login pertama (akun demo): buat akun lokal dari kredensial ini.
       accountEmail = email;
       accountPassHash = hashPassword(password);
       if (name.isNotEmpty) accountName = name;
@@ -9001,7 +8961,6 @@ class _AgropsAppState extends State<AgropsApp> {
   /// Buat jadwal otomatis untuk [plant]; kembalikan jumlah tugas baru.
   /// Anti-duplikat di generator; tersimpan lokal + push Supabase.
   int createAutoSchedule(Plant plant, {bool push = true}) {
-    // Samakan scheduledAt tugas lama agar anti-duplikat bekerja.
     for (final t in tasks) {
       t.scheduledAt ??= scheduledAtFor(t.when, t.time, DateTime.now());
       t.plantId ??= plants.where((p) => p.name == t.plantName).firstOrNull?.id;
@@ -9045,7 +9004,6 @@ class _AgropsAppState extends State<AgropsApp> {
       setState(() {
         final i = plants.indexWhere((p) => p.id == plant.id);
         if (i >= 0) plants[i] = edited;
-        // Nama/blok tugas mengikuti tanaman hasil edit.
         for (final t in tasks.where((t) => t.plantId == plant.id)) {
           t.plantName = edited.name;
           t.block = edited.block;
@@ -9293,8 +9251,6 @@ class _AgropsAppState extends State<AgropsApp> {
               plantFilter = 'Semua';
               tab = 1;
             });
-            // Sejak scan: jadwal otomatis selalu dibuat begitu
-            // tanaman hasil identifikasi disimpan.
             final autoCount = createAutoSchedule(plant, push: false);
             persist();
             pushRemote(() async {
@@ -9378,8 +9334,6 @@ class _AgropsAppState extends State<AgropsApp> {
           auto: t.auto,
         );
       }
-      // Hormati tanggal pilihan user (edit tugas mendatang tidak
-      // menggesernya jadi besok).
       t.scheduledAt ??= scheduledAtFor(t.when, t.time, DateTime.now());
       final (whenKey, label) = taskWhenLabel(t.scheduledAt!, DateTime.now());
       t.when = t.done && whenKey == 'today' ? 'today' : whenKey;
@@ -9533,7 +9487,6 @@ class _AgropsAppState extends State<AgropsApp> {
         onTap: (i) => setState(() {
           tab = i;
           if (i == 1 && plantFilter != 'Semua') {
-            // Filter dari KPI dashboard hanya sekali pakai.
             Future.microtask(() => plantFilter = 'Semua');
           }
         }),
