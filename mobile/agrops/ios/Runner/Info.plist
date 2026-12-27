@@ -2,12 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Agrops memakai kamera untuk memfoto tanaman, dokumentasi pertumbuhan, dan identifikasi AI.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Agrops mengakses galeri untuk memilih foto tanaman dan dokumentasi pertumbuhan.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Agrops memakai lokasi GPS untuk mencatat koordinat tanaman dan menampilkan cuaca greenhouse.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Agrops</string>
+	<string>AGROPS</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -65,6 +71,19 @@
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>id.agrops.agrops</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>id.agrops.agrops</string>
+			</array>
+		</dict>
 	</array>
 </dict>
 </plist>

@@ -46,3 +46,16 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Supabase / konfigurasi lokal (jangan commit secret)
+supabase/.temp/
+supabase/functions/.env
+.env
+.env.*
+config/*.json
+!config/*.example.json
+
+# Signing release Android (jangan commit keystore/password)
+android/key.properties
+*.jks
+*.keystore

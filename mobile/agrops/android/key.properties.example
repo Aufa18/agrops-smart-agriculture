@@ -1,0 +1,6 @@
+# Salin ke android/key.properties lalu isi dengan keystore release-mu.
+# File key.properties dan *.jks ter-gitignore; jangan commit.
+storePassword=<password-keystore>
+keyPassword=<password-key>
+keyAlias=agrops
+storeFile=../agrops-release.jks
